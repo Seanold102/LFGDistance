@@ -1,0 +1,36 @@
+# Every Wednesday: compares the addon with the live client and the PTR. Opens an issue if work is needed.
+name: Patch check
+on:
+  schedule:
+    - cron: "0 17 * * 3"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lua5.1
+      - name: Check
+        id: check
+        run: |
+          set +e
+          python3 check_addons.py . | tee report.txt
+          code=${PIPESTATUS[0]}
+          cat report.txt >> "$GITHUB_STEP_SUMMARY"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          test "$code" != 2
+      - name: Open or update the issue
+        if: steps.check.outputs.code == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="WoW: Forever patch needs an addon update"
+          number=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file report.txt
+          else
+            gh issue create --title "$title" --body-file report.txt
+          fi

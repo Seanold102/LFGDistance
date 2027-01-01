@@ -1,0 +1,22 @@
+# Publishing a GitHub release with a tag such as v0.1.0 builds the zip and uploads it to CurseForge.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Tag and TOC version must match
+        run: |
+          toc=$(grep -m1 '^## Version:' *.toc | sed 's/.*: *//' | tr -d '\r')
+          test "v$toc" = "$GITHUB_REF_NAME" || { echo "TOC says $toc, tag says $GITHUB_REF_NAME"; exit 1; }
+      - uses: BigWigsMods/packager@v2.7.0
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          GH_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}

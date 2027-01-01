@@ -1,0 +1,11 @@
+## Interface: 16001
+## Title: LFGDistance
+## Notes: Adds each player's zone and estimated travel time to the selected dungeon in the Group Finder tooltip.
+## Author: Sean
+## Version: 1.0.0
+## IconTexture: Interface\AddOns\LFGDistance\Icon
+## SavedVariables: LFGDistanceDB
+
+Data.lua
+Core.lua
+Options.lua
