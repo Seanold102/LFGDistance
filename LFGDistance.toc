@@ -1,4 +1,4 @@
-## Interface: 16001
+## Interface: 16001, 16002
 ## Title: LFGDistance
 ## Notes: Adds each player's zone and estimated travel time to the selected dungeon in the Group Finder tooltip.
 ## Author: Sean
