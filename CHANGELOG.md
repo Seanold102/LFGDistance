@@ -1,5 +1,9 @@
 # LFGDistance changelog
 
+## 1.0.1
+
+- Releases now publish to CurseForge automatically. Nothing changes in game.
+
 ## 1.0.0
 
 - AddOn List icon and README.

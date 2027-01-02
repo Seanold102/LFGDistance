@@ -101,6 +101,7 @@ Zone layouts and flight masters are read from the game, so the addon covers new 
 
 | Version | Changes |
 |---|---|
+| 1.0.1 | Releases publish to CurseForge automatically. Nothing changes in game |
 | 1.0.0 | AddOn List icon and README |
 | 0.3.0 | Settings page with sliders and toggles, reset to defaults, `/lfgd config` |
 | 0.2.0 | Login message with version and command list, `/lfgd help` |
